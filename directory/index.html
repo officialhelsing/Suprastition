@@ -132,6 +132,10 @@ main.square-directory{width:min(calc(100% - 2 * clamp(.85rem,4vw,3rem)),calc((10
 .square-grid>.tile:nth-child(9){grid-column:2/span 2}
 @media(max-width:63.99rem){.square-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.square-grid>.tile:nth-child(9){grid-column:span 2}.square-grid>.tile:last-child{grid-column:2/span 2}}
 @media(max-width:22rem){.square-grid{grid-template-columns:1fr}.square-grid>.tile,.square-grid>.tile:nth-child(9),.square-grid>.tile:last-child{grid-column:1}}
+
+/* Keep the brand centered independently of the descriptive corner tag. */
+.square-grid>.tile .description{position:absolute;top:clamp(.55rem,1.2vw,.9rem);right:clamp(.55rem,1.2vw,.9rem);max-width:calc(100% - 1.2rem);text-align:right;font-size:clamp(.63rem,.85vw,.76rem);line-height:1.25;letter-spacing:.015em;pointer-events:none}
+@media(max-width:63.99rem){.square-grid>.tile .description{font-size:clamp(.62rem,1.8vw,.75rem);top:.65rem;right:.65rem;max-width:calc(100% - 1.3rem)}}
 </style>
 <script type="module" src="/Plenum/feuran-dust.js?v=3"></script>
 <style id="plenum-wordfield-style">
