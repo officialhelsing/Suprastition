@@ -45,6 +45,10 @@ section[aria-labelledby="lab"] .grid{display:flex;flex-wrap:wrap;justify-content
 section[aria-labelledby="lab"] .tile{flex:0 1 calc((100% - 3 * clamp(.6rem,2vw,1.4rem))/4)}
 @media(max-width:48rem){section[aria-labelledby="lab"] .tile{flex-basis:calc((100% - clamp(.6rem,2vw,1.4rem))/2)}}
 @media(max-width:20rem){.grid{grid-template-columns:1fr}section[aria-labelledby="lab"] .tile{flex-basis:100%}}
+.plum .mark > span{color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plum .mark > span{color:#fff}}
+:root[data-theme=dark] .plum .mark > span{color:#fff}
+@media(forced-colors:active){.plum .mark > span{color:LinkText}}
 </style>
 </head>
 <body><header><a href="/Suprastition/" aria-label="Return to SUPRASTITION">¿SUPRASTITION?</a></header>
