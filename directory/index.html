@@ -109,11 +109,26 @@ section[aria-labelledby="lab"] .tile{flex:0 1 calc((100% - 3 * clamp(.6rem,2vw,1
 
 @media screen and (forced-colors:none){.tile.feuran .feuran-name[data-dust]{background:none;color:transparent;animation:none}.tile.feuran .feuran-name[data-dust] canvas{display:block}}
 @media print,(prefers-reduced-motion:reduce),(forced-colors:active){.tile.feuran .feuran-name[data-dust]{color:var(--ink);background:none}.tile.feuran .feuran-name[data-dust] canvas{display:none}}
+/* Fit the directory to ordinary desktop viewports without clipping short windows. */
+@media(min-width:54rem) and (min-height:43rem){
+header{padding-block:clamp(.9rem,2vh,1.25rem)}
+main{padding-block:clamp(.3rem,1vh,.75rem) 1rem}
+.directory-about{margin-block:0 clamp(1rem,2vh,1.5rem)}
+.directory-about h2{font-size:clamp(1.3rem,2.3vw,1.8rem);margin-bottom:.4rem}
+.directory-about p{font-size:clamp(.9rem,1.15vw,1.05rem);line-height:1.45}
+h1{font-size:clamp(1.8rem,3.4vw,3rem);margin-bottom:clamp(.6rem,1.2vh,1rem)}
+section:not(.directory-about){margin-bottom:clamp(.5rem,1.2vh,.85rem)}
+section:not(.directory-about) h2{margin-bottom:.3rem}
+.grid,section[aria-labelledby="lab"] .grid{row-gap:.3rem}
+.tile{min-height:clamp(4.2rem,9vh,6.5rem);gap:.45rem;padding:.45rem .5rem}
+.mark{font-size:clamp(1.3rem,2.6vw,2.15rem)}
+.description{font-size:.73rem}
+}
 </style>
 <script type="module" src="/Plenum/feuran-dust.js?v=3"></script>
 </head>
 <body><header><a href="/Suprastition/" aria-label="Return to SUPRASTITION">¿SUPRASTITION?</a></header>
-<main><section class="directory-about" aria-labelledby="about-heading"><h2 id="about-heading">About</h2><p>SUPRASTITION is an independent think tank exploring the intersection of intelligence, mathematics, technology, and design. It brings together distinct projects that investigate how knowledge is discovered, verified, preserved, and carried into the systems we build. Each identity retains its own purpose and character within a shared pursuit of understanding.</p></section><h1>Directory</h1>
+<main><section class="directory-about" aria-labelledby="about-heading"><h2 id="about-heading">About</h2><p>An independent think tank exploring the intersection of intelligence, mathematics, technology, and design. Its projects investigate how knowledge is discovered, verified, preserved, and carried into the systems we build. Each identity retains its own purpose and character within a shared pursuit of understanding.</p></section><h1>Directory</h1>
 <section aria-labelledby="platforms"><h2 id="platforms">Platforms</h2><div class="grid"><a class="tile plenum" href="/Plenum/"><span class="mark plenum-lockup"><span class="plenum-symbol" aria-hidden="true"></span><span class="plenum-label">Plenum</span></span><span class="description">Research and tools</span></a>
 <a class="tile plum" href="/Plum/"><span class="mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.1 7.38C10.76 6.07 8.87 5.68 7.06 6.21C3.62 7.23 2.05 10.46 2.24 14.2C2.46 18.17 4.74 21.43 8.25 22.35C12.02 23.33 16.94 22.6 19.75 19.44C22.45 16.4 22.82 11.57 20.56 8.47C18.73 5.97 15.47 5.68 12.1 7.38Z"/><path d="M12.04 5.88C12.40 2.95 14.63 1.17 18.1 1.33C17.63 3.93 15.57 5.56 12.04 5.88Z"/></svg>
 <span>Plum</span></span><span class="description">Intelligence-native mobile</span></a></div></section>
