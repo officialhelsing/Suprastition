@@ -188,13 +188,13 @@ body.supra-directory{isolation:isolate}
 .supra-directory>.plenum-wordfield{position:fixed;inset:0;z-index:-1;display:block;overflow:hidden;overflow:clip;pointer-events:none;user-select:none;color:#0b0b0b;opacity:1;mask-image:none;font:560 clamp(.90rem,min(3.6vw,6.1svh),3.4rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
 .supra-directory .plenum-wordfield-belt{display:grid;block-size:200%;grid-template-rows:repeat(24,minmax(0,1fr));animation:plenum-wordfield-fall 36s linear infinite}
 @keyframes plenum-wordfield-fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-.supra-directory:has(.company-menu-dialog[open]) .plenum-wordfield-belt,.supra-directory:focus-within .plenum-wordfield-belt{animation-play-state:paused}
+.supra-directory:has(.company-menu-dialog[open]) .plenum-wordfield-belt{animation-play-state:paused}
 .supra-directory .field-lane{display:flex;align-items:center;min-block-size:0;overflow:hidden;overflow:clip}
 .supra-directory .field-run,.supra-directory .field-group{display:flex;flex:none;inline-size:max-content;white-space:nowrap}
 .supra-directory .field-group>span{padding-inline-end:1.45em}
 .supra-directory .field-run{animation:plenum-wordfield-drift var(--field-duration,270s) linear var(--field-phase,0s) infinite}
 .supra-directory .field-lane:nth-child(even)>.field-run{animation-direction:reverse}
-.supra-directory:has(.company-menu-dialog[open]) .field-run,.supra-directory:focus-within .field-run{animation-play-state:paused}
+.supra-directory:has(.company-menu-dialog[open]) .field-run{animation-play-state:paused}
 @keyframes plenum-wordfield-drift{to{transform:translate3d(-50%,0,0)}}
 :root[data-theme="light"] .supra-directory>.plenum-wordfield{color:#f4f4f4;opacity:1}
 @media(prefers-reduced-motion:reduce){.supra-directory .field-run,.supra-directory .plenum-wordfield-belt{animation:none}.supra-directory .field-lane:nth-child(even)>.field-run{transform:translateX(-4em)}}
