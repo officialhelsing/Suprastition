@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><title>SUPRASTITION · Directory</title>
 <link rel="canonical" href="https://officialhelsing.github.io/Suprastition/directory/">
-<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})()</script>
+<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}catch{}})()</script>
 <style>
 :root{color-scheme:light;--paper:#fff;--ink:#111;--muted:#727272;--field:#f7f7f7;--active:var(--brand-light,var(--ink))}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#000;--ink:#f7f7f7;--muted:#a4a4a4;--field:#0b0b0b;--active:var(--brand-dark,var(--ink))}}
@@ -54,7 +54,63 @@ section[aria-labelledby="lab"] .tile{flex:0 1 calc((100% - 3 * clamp(.6rem,2vw,1
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plenum-lockup .plenum-symbol{background:#fff}}
 :root[data-theme=dark] .plenum-lockup .plenum-symbol{background:#fff}
 @media(forced-colors:active){.plenum-lockup .plenum-symbol{background:LinkText}}
+.tile.feuran .feuran-name { position: relative; width: fit-content; }
+.tile.feuran .feuran-name canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: -.42em;
+  width: calc(100% + .84em);
+  height: calc(100% + .84em);
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .tile.feuran .feuran-name canvas { display: none; }
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .tile.feuran .feuran-name {
+      --ice: #86b9eb;
+      --blue: #badcff;
+      --silver: #f4faff;
+      --pearl: #fff4dd;
+      --gold: #e8ad5c;
+      --amber: #ffda97;
+      background-color: var(--ink);
+      background-image: linear-gradient(108deg,
+        var(--ice) 4%, var(--blue) 17%, var(--silver) 27%, var(--pearl) 35%,
+        var(--gold) 48%, var(--amber) 56%, var(--pearl) 65%,
+        var(--silver) 73%, var(--blue) 83%, var(--ice) 96%);
+      background-size: 150% 100%;
+      background-repeat: repeat-x;
+      background-position: 0% center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    :root[data-theme="light"] .tile.feuran .feuran-name {
+      --ice: #2b5989;
+      --blue: #3e6383;
+      --silver: #172737;
+      --pearl: #453829;
+      --gold: #945916;
+      --amber: #85521c;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .tile.feuran .feuran-name { animation: feuran-wave 5.4s linear infinite; }
+    }
+  }
+}
+/* A 150% tile has 50% excess width. Moving by -300% of that excess
+   moves one full tile right, with exactly the same colors at the seam. */
+@keyframes feuran-wave {
+  from { background-position: 0% center; }
+  to { background-position: -300% center; }
+}
+
+
+@media screen and (forced-colors:none){.tile.feuran .feuran-name[data-dust]{background:none;color:transparent;animation:none}.tile.feuran .feuran-name[data-dust] canvas{display:block}}
+@media print,(prefers-reduced-motion:reduce),(forced-colors:active){.tile.feuran .feuran-name[data-dust]{color:var(--ink);background:none}.tile.feuran .feuran-name[data-dust] canvas{display:none}}
 </style>
+<script type="module" src="/Plenum/feuran-dust.js?v=3"></script>
 </head>
 <body><header><a href="/Suprastition/" aria-label="Return to SUPRASTITION">¿SUPRASTITION?</a></header>
 <main><section class="directory-about" aria-labelledby="about-heading"><h2 id="about-heading">About</h2><p>SUPRASTITION is an independent think tank exploring the intersection of intelligence, mathematics, technology, and design. It brings together distinct projects that investigate how knowledge is discovered, verified, preserved, and carried into the systems we build. Each identity retains its own purpose and character within a shared pursuit of understanding.</p></section><h1>Directory</h1>
@@ -64,7 +120,7 @@ section[aria-labelledby="lab"] .tile{flex:0 1 calc((100% - 3 * clamp(.6rem,2vw,1
 <section aria-labelledby="plenum"><h2 id="plenum">Plenum</h2><div class="grid"><a class="tile research" href="/Plenum/research/"><span class="mark plenum-lockup"><span class="plenum-symbol" aria-hidden="true"></span><i class="plenum-label">Research</i></span><span class="description">Papers and results</span></a>
 <a class="tile lab" href="/Plenum/lab/"><span class="mark plenum-lockup"><span class="plenum-symbol" aria-hidden="true"></span><i class="plenum-label">Lab</i></span><span class="description">Tools and experiments</span></a></div></section>
 <section aria-labelledby="lab"><h2 id="lab">Plenum Lab</h2><div class="grid"><a class="tile pixel" href="/EMBR/" style="--brand-light:#ab371a;--brand-dark:#f68a62"><span class="mark"><svg viewBox="0 0 36 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 5h4v2H0zM3 3h4v2H3zM6 1h5v2H6zM9 0h2v1H9zM7 5h4v2H7z" fill="currentColor"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z" transform="translate(13 0)" fill="currentColor"/></svg><span class="sr">EMBR</span></span><span class="description">Research reasoning</span></a>
-<a class="tile feuran" href="/Plenum/feuran.html"><span class="mark">FEURAN</span><span class="description">Orchestration</span></a>
+<a class="tile feuran" href="/Plenum/feuran.html"><span class="mark feuran-name">FEURAN</span><span class="description">Orchestration</span></a>
 <a class="tile pixel" href="/Plenum/theseus/" style="--brand-light:#394b99;--brand-dark:#a4b3ff"><span class="mark"><svg viewBox="0 0 41 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 4h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM24 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM24 4h1v1h-1zM24 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM34 2h1v1h-1zM30 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM34 5h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM36 1h1v1h-1zM36 2h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM39 3h1v1h-1zM40 4h1v1h-1zM40 5h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1z" fill="currentColor"/></svg><span class="sr">THESEUS</span></span><span class="description">Adaptive roadmapping</span></a>
 <a class="tile pixel" href="/Plenum/lab/alchmy.html" style="--brand-light:#875b19;--brand-dark:#ecbd74"><span class="mark"><svg viewBox="0 0 35 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM34 1h1v1h-1zM31 2h1v1h-1zM33 2h1v1h-1zM32 3h1v1h-1zM32 4h1v1h-1zM32 5h1v1h-1zM32 6h1v1h-1z" fill="currentColor"/></svg><span class="sr">ALCHMY</span></span><span class="description">Model evaluation</span></a>
 <a class="tile pixel" href="/Plenum/lab/akashk.html" style="--brand-light:#174d61;--brand-dark:#a8deed"><span class="mark"><svg viewBox="0 0 35 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 4h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM33 1h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z" fill="currentColor"/></svg><span class="sr">AKASHK</span></span><span class="description">Evidence and memory</span></a>
