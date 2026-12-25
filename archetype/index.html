@@ -13,15 +13,6 @@ body main a{pointer-events:auto}
 #supra-portrait::backdrop{background:transparent}
 #supra-portrait button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
 #supra-portrait canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-</style><style id="root-wave-pulse">
-@keyframes root-wave{0%{background-position:100% 0}10%,100%{background-position:0% 0}}
-@supports ((background-clip:text) or (-webkit-background-clip:text)){
- @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
- h1{--wave-peak:#fff;background-image:linear-gradient(90deg,#50504e 0%,#50504e 42%,var(--wave-peak) 50%,#50504e 58%,#50504e 100%);background-size:300% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;animation:title-glitch 13s steps(1,end) infinite,root-wave 14s ease-in-out infinite}
- h1 a:not(:hover):not(:focus-visible){color:transparent;-webkit-text-fill-color:transparent}
- 
- }
-}
 </style></head><body><div class="fleet-skin-field" aria-hidden="true"></div><button id="supra-portrait-trigger" type="button" aria-label="Reveal portrait of Jesus" aria-haspopup="dialog" hidden></button>
 <dialog id="supra-portrait" aria-label="Digital portrait of Jesus"><button type="button" aria-label="Dismiss portrait"><canvas aria-hidden="true"></canvas></button></dialog><main><h1><a href="/Suprastition/" aria-label="RCHTYP Inc. — Suprastition">RCHTYP Inc.</a></h1></main><script id="supra-portrait-script">
 (()=>{
