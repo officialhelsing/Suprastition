@@ -248,6 +248,17 @@ body.supra-directory .square-grid>.tile>.mark .plenum-symbol{width:.72em;height:
 @media(prefers-reduced-motion:reduce){body.supra-directory .square-grid>.tile{transition:none}}
 @media(forced-colors:active){body.supra-directory .square-grid>.tile{border-color:CanvasText}}
 </style>
+<style id="directory-wordlinks">
+/* Keep the existing grid geometry, but only the wordmarks capture taps. */
+body.supra-directory .square-grid,
+body.supra-directory .square-grid>.tile{pointer-events:none}
+body.supra-directory .square-grid>.tile,
+body.supra-directory .square-grid>.tile:is(:hover,:focus-visible){background:transparent;border-color:transparent;outline:none;box-shadow:none}
+body.supra-directory .square-grid>.tile>.mark{pointer-events:auto;cursor:pointer;min-inline-size:44px;min-block-size:44px;align-items:center;justify-content:center}
+body.supra-directory .square-grid>.tile:hover>.mark{opacity:.8}
+body.supra-directory .square-grid>.tile:focus-visible>.mark{outline:2px solid currentColor;outline-offset:3px}
+@media(forced-colors:active){body.supra-directory .square-grid>.tile{border-color:transparent}}
+</style>
 </head>
 <body class="supra-directory"><div class="plenum-wordfield" aria-hidden="true">
   <div class="plenum-wordfield-belt">
