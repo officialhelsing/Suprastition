@@ -77,6 +77,19 @@ main.terminal-directory .tile{min-height:0!important;height:100%;padding:0 .12re
 @keyframes rchtyp-glitch{0%,6%,100%{color:var(--tree);text-shadow:none;transform:none}1.2%{color:#d7d7d7;text-shadow:1px 0 #888;transform:translateX(.7px)}2.2%{color:#fff;text-shadow:-1px 0 #777;transform:translateX(-.6px)}4.2%{color:#b0b0b0;text-shadow:none;transform:none}}
 @keyframes directory-signal{0%,5%,100%{filter:brightness(1)}1.7%{filter:brightness(1.48)}3.5%{filter:brightness(1.16)}}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.archetype-root,.terminal-root,.tree-row{animation:none!important}}
+</style><style id="terminal-centered-composition">
+body.supra-directory{place-items:center}
+main.terminal-directory{width:max-content;max-width:min(90vw,32rem);justify-self:center;align-self:center;height:min(84vh,46rem);min-height:610px}
+main.terminal-directory nav{width:100%;min-width:0}
+@media(max-width:63.99rem) and (orientation:portrait){
+body.supra-directory{place-items:center}
+main.terminal-directory{width:max-content;max-width:min(86vw,28rem);height:min(82dvh,100%);max-height:100%;min-height:0;align-self:center;justify-self:center;gap:clamp(.1rem,.45dvh,.3rem)}
+.archetype-root,.terminal-root{font-size:clamp(.78rem,1.88dvh,1.04rem)}
+.branch{font-size:clamp(.53rem,1.36dvh,.74rem)}
+.plenum .mark{font-size:clamp(.74rem,1.68dvh,.98rem)}.sub .mark{font-size:clamp(.68rem,1.5dvh,.9rem)}
+.tile .node-label{font-size:clamp(.61rem,1.46dvh,.85rem)}
+.tile.pixel .mark>svg,.tile.plum .mark>.plum-pixel-word{height:clamp(.5rem,1.29dvh,.75rem)}
+}
 </style></head>
 <body class="supra-directory"><div class="fleet-skin-field" aria-hidden="true"></div>
 <a class="directory-home-link" href="/Suprastition/" aria-label="Return to SUPRASTITION home" title="Return to SUPRASTITION"></a>
