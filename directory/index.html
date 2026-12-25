@@ -33,7 +33,7 @@ a.tile:is(:hover,:focus-visible){color:var(--ink);opacity:1}a:focus-visible{outl
 @media(max-height:480px) and (orientation:landscape){main.terminal-directory{height:100%;width:min(90%,38rem);gap:.15rem}.terminal-tree{grid-auto-flow:column;grid-template-rows:repeat(6,minmax(0,1fr));grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}.terminal-root{min-height:26px;font-size:1rem}.branch{font-size:.72rem}.tile.pixel .mark>svg,.tile.plum .mark>.plum-pixel-word{height:.77rem}a.tile{min-height:0;height:100%}}
 @media(prefers-reduced-motion:reduce){a.tile{transition:none}}@media(forced-colors:active){.mark,.terminal-root{color:LinkText!important}.branch{color:CanvasText}.directory-home-link::after{content:"SUPRASTITION";position:fixed;bottom:5px;right:10px;color:LinkText}}
 </style><style id="archetype-directory-indent">main.terminal-directory .terminal-tree{padding-left:clamp(.8rem,2vw,1.4rem)}@media(max-height:460px) and (orientation:landscape){.archetype-root{min-height:18px;font-size:.85rem}.terminal-heading{gap:0}}</style><style id="terminal-neutral-palette">
-:root{--directory-entry:#a5a5a1}
+:root{--directory-entry:var(--tree)}
 main.terminal-directory .tile .mark,main.terminal-directory .tile .mark .plenum-symbol,main.terminal-directory .tile.plum .mark>svg:first-child{color:var(--directory-entry)}
 main.terminal-directory .tile:is(:hover,:focus-visible) .mark{color:var(--brand-dark,var(--ink))}
 main.terminal-directory .tile:is(:hover,:focus-visible) .mark .plenum-symbol{color:inherit}
