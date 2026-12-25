@@ -63,12 +63,8 @@
   html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); font-family: var(--font-body); transition: background-color 0.24s ease, color 0.24s ease; }
   body {
     background-color: var(--paper);
-    background-image:
-      var(--ambient-glow),
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 100% 720px, 48px 48px, 48px 48px;
-    background-repeat: no-repeat, repeat, repeat;
+    background-image: none;
+    isolation: isolate;
     color: var(--ink);
     line-height: 1.5;
     overflow-x: hidden;
@@ -342,8 +338,10 @@
     .astrolabe-cap { font-size: 8.4px; letter-spacing: 0.06em; }
   }
 </style>
+<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=6">
+<style>body>.fleet-skin-field{opacity:.012!important}</style>
 </head>
-<body>
+<body><div class="fleet-skin-field" aria-hidden="true"></div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <main class="wrap">
