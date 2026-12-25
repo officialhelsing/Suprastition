@@ -28,8 +28,8 @@ body.supra-directory{height:100svh;height:100dvh;min-height:0;display:grid;place
 body.supra-directory>.directory-home-link{position:fixed;inset:0;z-index:0;outline-offset:-6px;cursor:pointer}
 .directory-home-link:focus-visible{outline:2px solid var(--ink)}
 main.terminal-directory{position:relative;z-index:1;pointer-events:none;width:min(100%,25rem);height:min(88vh,36rem);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(.65rem,2vh,1.4rem);align-content:center;justify-items:start}
-.terminal-root{color:var(--accent);font:500 clamp(1.15rem,2vw,1.35rem)/1.2 ui-monospace,"SFMono-Regular",Consolas,monospace;display:inline-flex;text-decoration:none;pointer-events:auto;min-height:38px;align-items:center;gap:0}
-.prompt-mark{color:#d7d6d3}.terminal-root:hover{color:var(--ink)}
+.terminal-root{color:var(--ink);font:500 clamp(1.15rem,2vw,1.35rem)/1.2 ui-monospace,"SFMono-Regular",Consolas,monospace;display:inline-flex;text-decoration:none;pointer-events:auto;min-height:38px;align-items:center;gap:0}
+.prompt-mark{color:var(--ink)}.terminal-root:hover{color:var(--ink)}
 nav{min-height:0;width:100%;display:flex;align-items:stretch}
 .terminal-tree{margin:0;padding:0;width:100%;list-style:none;display:grid;grid-template-rows:repeat(12,minmax(0,1fr))}
 .tree-row{display:flex;align-items:center;min-height:0;gap:.55rem}
@@ -39,7 +39,7 @@ a.tile:is(:hover,:focus-visible){color:var(--ink);opacity:1}a:focus-visible{outl
 .mark{display:flex;align-items:center;gap:.3rem;color:var(--brand-dark,var(--mark));line-height:1;white-space:nowrap}
 .tile:is(:hover,:focus-visible) .mark{color:var(--brand-dark,var(--ink))}
 .plenum .mark{font:500 clamp(1.1rem,2vw,1.35rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;color:var(--ink)}
-.plenum-symbol{display:none}
+.plenum-symbol{display:block;flex:none;width:.72em;height:.72em;color:var(--ink)}
 .sub .mark{font:italic 400 clamp(.98rem,1.8vw,1.22rem)/1 Georgia,"Times New Roman",serif;color:var(--ink)}
 .tile.pixel .mark>svg{display:block;height:clamp(.81rem,1.1vw,.98rem);width:auto;max-width:100%;object-fit:contain}.tile.plum .mark>svg:first-child{width:1rem;height:1rem;flex:none;color:#a37ac9}
 .tile.plum .mark>.plum-pixel-word{width:auto;height:clamp(.81rem,1.1vw,.98rem)}
@@ -79,7 +79,7 @@ a.tile:is(:hover,:focus-visible){color:var(--ink);opacity:1}a:focus-visible{outl
 </div>
 <script>(()=>{const field=document.currentScript.previousElementSibling;const belt=field.firstElementChild;const rows=[...belt.querySelectorAll('.field-run')];const groups=rows.map(row=>row.firstElementChild);const sync=()=>{const height=field.getBoundingClientRect().height;if(!height)return;const seconds=parseFloat(getComputedStyle(belt).animationDuration)||36;const durations=groups.map(group=>group.getBoundingClientRect().width*seconds/height);rows.forEach((row,i)=>row.style.setProperty('--field-duration',durations[i]+'s'));};sync();if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(sync);observer.observe(field);observer.observe(groups[0]);}else{window.addEventListener('resize',sync,{passive:true});}})();</script>
 <a class="directory-home-link" href="/Suprastition/" aria-label="Return to SUPRASTITION home" title="Return to SUPRASTITION"></a>
-<main class="terminal-directory"><h1 class="sr">Directory</h1><a class="terminal-root" href="/Suprastition/" aria-label="Suprastition home"><span class="prompt-mark" aria-hidden="true">~</span><span>/Suprastition</span><span aria-hidden="true">/</span></a><nav aria-label="Directory"><ul class="terminal-tree"><li class="tree-row"><span class="branch" aria-hidden="true">├──</span><a class="tile plenum" href="/Plenum/"><span class="mark plenum-lockup"><span class="plenum-symbol" aria-hidden="true"></span><span class="plenum-label">Plenum</span></span></a></li>
+<main class="terminal-directory"><h1 class="sr">Directory</h1><a class="terminal-root" href="/Suprastition/" aria-label="Suprastition home"><span class="prompt-mark" aria-hidden="true">~</span><span>/Suprastition</span><span aria-hidden="true">/</span></a><nav aria-label="Directory"><ul class="terminal-tree"><li class="tree-row"><span class="branch" aria-hidden="true">├──</span><a class="tile plenum" href="/Plenum/"><span class="mark plenum-lockup"><svg class="plenum-symbol" xmlns="http://www.w3.org/2000/svg" viewBox="3.65 3.65 28.7 28.7" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round"><path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/><path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/><path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/><path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/></g></svg><span class="plenum-label">Plenum</span></span></a></li>
 <li class="tree-row sub"><span class="branch" aria-hidden="true">│   ├──</span><a class="tile enterprise" href="/Plenum/enterprise/"><span class="mark plenum-lockup"><i class="plenum-label">Enterprise</i></span></a></li>
 <li class="tree-row sub"><span class="branch" aria-hidden="true">│   ├──</span><a class="tile research" href="/Plenum/research/"><span class="mark plenum-lockup"><i class="plenum-label">Research</i></span></a></li>
 <li class="tree-row sub"><span class="branch" aria-hidden="true">│   └──</span><a class="tile lab" href="/Plenum/lab/"><span class="mark plenum-lockup"><i class="plenum-label">Lab</i></span></a></li>
