@@ -28,8 +28,8 @@ body.supra-directory{height:100svh;height:100dvh;min-height:0;display:grid;place
 body.supra-directory>.directory-home-link{position:fixed;inset:0;z-index:0;outline-offset:-6px;cursor:pointer}
 .directory-home-link:focus-visible{outline:2px solid var(--ink)}
 main.terminal-directory{position:relative;z-index:1;pointer-events:none;width:min(100%,25rem);height:min(88vh,36rem);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(.65rem,2vh,1.4rem);align-content:center;justify-items:start}
-.terminal-root{color:var(--ink);font:500 clamp(1.15rem,2vw,1.35rem)/1.2 ui-monospace,"SFMono-Regular",Consolas,monospace;display:inline-flex;text-decoration:none;pointer-events:auto;min-height:38px;align-items:center;gap:0}
-.prompt-mark{color:var(--ink)}.terminal-root:hover{color:var(--ink)}
+.terminal-root{color:var(--tree);font:500 clamp(1.15rem,2vw,1.35rem)/1.2 ui-monospace,"SFMono-Regular",Consolas,monospace;display:inline-flex;text-decoration:none;pointer-events:auto;min-height:38px;align-items:center;gap:0}
+.prompt-mark{color:inherit}.terminal-root:hover{color:var(--ink)}
 nav{min-height:0;width:100%;display:flex;align-items:stretch}
 .terminal-tree{margin:0;padding:0;width:100%;list-style:none;display:grid;grid-template-rows:repeat(12,minmax(0,1fr))}
 .tree-row{display:flex;align-items:center;min-height:0;gap:.55rem}
